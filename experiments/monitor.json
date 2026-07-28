@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-07-23T09:39:10.828375+00:00",
+  "state": "WAITING_FOR_GPU_RESULTS",
+  "preflight_status": "passed",
+  "queue_status": "not_started",
+  "generated_configs": 108,
+  "paper_result_files": 0,
+  "prediction_files": 0,
+  "best_checkpoints": 0,
+  "remaining_gpu_result_files": 108,
+  "pending_queue_items": 0,
+  "failed_items": 0,
+  "registry_counts": {
+    "completed": 1
+  },
+  "scientific_result_status": "Pending until all paper-eligible GPU runs produce metrics, predictions, and checkpoints"
+}

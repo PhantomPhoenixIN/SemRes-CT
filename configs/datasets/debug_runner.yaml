@@ -1,0 +1,6 @@
+name: xlcost_debug
+processed_path: data/debug/runner_dataset.jsonl
+languages: [java, python, cpp]
+split:
+  strategy: inherited_problem_and_exact_content_disjoint
+

@@ -1,0 +1,62 @@
+{
+  "dataset_path": "F:\\Deepak_Research\\Code_Intelligence\\SemRes_CT\\data\\processed\\multilingual_structured.jsonl",
+  "dataset_sha256": "b4e1b3ff413c50e687e29b6d14dfad2fd5e59270491eecce35e2e56d56d47cd0",
+  "examples": 61308,
+  "unique_problem_language_sources": 30654,
+  "leakage_checks": {
+    "problem_disjoint": "passed",
+    "exact_content_disjoint": "passed"
+  },
+  "direction_split_counts": {
+    "test:cpp_to_java": 1022,
+    "test:cpp_to_python": 1022,
+    "test:java_to_cpp": 1022,
+    "test:java_to_python": 1022,
+    "test:python_to_cpp": 1022,
+    "test:python_to_java": 1022,
+    "train:cpp_to_java": 8174,
+    "train:cpp_to_python": 8174,
+    "train:java_to_cpp": 8174,
+    "train:java_to_python": 8174,
+    "train:python_to_cpp": 8174,
+    "train:python_to_java": 8174,
+    "validation:cpp_to_java": 1022,
+    "validation:cpp_to_python": 1022,
+    "validation:java_to_cpp": 1022,
+    "validation:java_to_python": 1022,
+    "validation:python_to_cpp": 1022,
+    "validation:python_to_java": 1022
+  },
+  "structure_coverage": {
+    "cpp": {
+      "total": 10218,
+      "parser_success": 9242,
+      "parser_success_rate": 0.9044822861616755,
+      "cfg_success": 10209,
+      "dfg_success": 10218,
+      "parser_error_nodes": 1742
+    },
+    "java": {
+      "total": 10218,
+      "parser_success": 9336,
+      "parser_success_rate": 0.913681738109219,
+      "cfg_success": 10213,
+      "dfg_success": 10218,
+      "parser_error_nodes": 1449
+    },
+    "python": {
+      "total": 10218,
+      "parser_success": 9807,
+      "parser_success_rate": 0.959776864357017,
+      "cfg_success": 10217,
+      "dfg_success": 10218,
+      "parser_error_nodes": 1016
+    }
+  },
+  "extraction_backends": {
+    "cpp:tree-sitter": 10218,
+    "java:tree-sitter": 10218,
+    "python:tree-sitter": 10218
+  },
+  "graph_validation": "passed"
+}

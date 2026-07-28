@@ -1,0 +1,16 @@
+{
+  "archive_file_id": "1Cp3vFITRaUEJwPoeI_uv0cC6KVyvDc4F",
+  "archive_sha256": "2b822d82197c4ca159a383854f8a3d187f24f970e6209e77641e709220bf2f2b",
+  "complete_three_language_problems": 10218,
+  "pair_directories": [
+    "Java-Python",
+    "Java-C++",
+    "C++-Python"
+  ],
+  "problems_seen": 11234,
+  "raw_output": "data\\raw\\xlcost.jsonl",
+  "raw_output_sha256": "154b74df891740a8fcd5a7eda39fb876137aff1c0bbeb73c934fe476bb4e529c",
+  "source": "XLCoST official program-level translation archive",
+  "source_file_count": 36,
+  "upstream_split_policy": "Original pair-specific splits retained as metadata only; SemRes-CT reassigns canonical problem IDs before generating directions."
+}

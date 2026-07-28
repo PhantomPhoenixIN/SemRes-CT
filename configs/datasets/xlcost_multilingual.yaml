@@ -1,0 +1,18 @@
+name: xlcost
+processed_path: data/processed/multilingual_structured.jsonl
+languages: [java, python, cpp]
+directions:
+  - java_to_python
+  - python_to_java
+  - java_to_cpp
+  - cpp_to_java
+  - python_to_cpp
+  - cpp_to_python
+split:
+  strategy: problem_and_exact_content_disjoint
+  seed: 2026
+  train_fraction: 0.80
+  validation_fraction: 0.10
+  test_fraction: 0.10
+pairing: first_solution
+require_all_languages: true

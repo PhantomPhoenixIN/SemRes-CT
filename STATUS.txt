@@ -1,0 +1,118 @@
+SEMRES-CT AUTONOMOUS STATUS
+Updated: 2026-07-28
+State: EXTERNAL RESOURCE REQUIRED
+
+COMPLETED
+- Repository scaffold and reproducibility contracts
+- Problem-disjoint multilingual split implementation
+- Statement, CFG, and DFG extraction foundations
+- Multi-resolution fusion and model components
+- One consolidated notebook: notebooks/SemRes_CT.ipynb
+- CPU test suite: 30 tests passing
+- Initial LaTeX paper scaffold and PDF
+- Google Drive connector installed with full access
+- Notebook self-bootstrap from SemRes_CT.zip in Google Drive
+- Full local notebook execution in CPU validation mode
+- Verified project archive uploaded to Google Drive
+- Generated executed-notebook log: logs/SemRes_CT.executed.ipynb
+- Official XLCoST archive acquired and SHA-256 verified
+- 10,218 complete Java/Python/C++ problem groups normalized
+- Exact-content duplicate groups united before split assignment
+- 61,308 directed examples generated with no problem/content leakage
+- Parser-backed structures extracted for 30,654 unique source programs
+- Parser success: C++ 90.45%, Java 91.37%, Python 95.98%
+- Real CodeT5-small A7 forward and backward optimizer-step validation
+- Resumable training runner validated through an isolated debug lifecycle
+- Deterministic paper experiment queue generation: 108 paper-eligible configs
+- Single notebook regenerated and executed locally in CPU validation mode after
+  queue integration
+- Opt-in execution evaluation harness for standalone Java/Python/C++ prediction
+  files, with explicit untrusted-code gate and timeout-based reporting
+- Post-training aggregation/table generation updated for the full A0-A7 matrix
+  and future per-problem paired statistics
+- Training CLI records failed experiments under `experiments/failed` or
+  `data/debug/runs/failed`, writes failure JSON, updates registry state, and
+  preserves notebook-visible failure behavior
+- Resumable experiment queue runner writes `experiments/queue_status.json`,
+  skips completed configs, supports bounded runs, and is now used by the single
+  notebook for the 108-config GPU queue
+- Notebook GPU controls expose `GPU_QUEUE_MAX_RUNS` for resumable Colab chunks
+  and `GPU_CONTINUE_ON_FAILURE` for diagnostic queue sweeps
+- Runtime preflight writes `experiments/preflight.json`, verifies dataset,
+  split, generated config count, optional GPU readiness, and execution-tool
+  availability before the GPU queue starts
+- Monitor generation writes `MONITOR.md` and `experiments/monitor.json`; current
+  state is `WAITING_FOR_GPU_RESULTS` with 108 paper result files remaining
+- Monitor state classification now distinguishes failed queues, completed queues
+  with failures, running queues, incomplete GPU artifacts, waiting state, and
+  aggregation-audit readiness
+- Final audit generation writes `experiments/final_audit.md` and
+  `experiments/final_audit.json`, making completion machine-checkable from the
+  single notebook
+- Single notebook regenerated and executed locally in CPU validation mode after
+  final-audit integration
+- Google Drive `SemRes_CT.zip` refreshed after final-audit integration
+- Statistical analysis is now automatic for completed A0/A7 paired runs:
+  `scripts/run_statistics.py` scans `results/raw` and writes
+  `results/statistics/a0_vs_a7_paired.json` and `.csv`
+- Final audit now requires paired statistics before declaring completion
+- Single notebook regenerated and executed locally in CPU validation mode after
+  automatic-statistics integration
+- Portable artifact packaging added: `scripts/package_artifacts.py` writes a
+  timestamped `artifacts/semres_ct_artifacts_*.zip` containing monitor, audit,
+  registry, executed notebook, paper outputs, metrics, predictions, execution
+  reports, and statistics without bundling raw/processed datasets
+- Artifact packaging can mirror the ZIP and manifest to a mounted external
+  directory; the notebook uses `/content/drive/MyDrive/SemRes_CT_artifacts` when
+  Google Drive is mounted in Colab
+- Single notebook regenerated and executed locally in CPU validation mode after
+  artifact-packaging integration
+- Artifact restoration added: `scripts/restore_artifacts.py` safely restores a
+  returned artifact ZIP, skips existing files by default, supports explicit
+  `--overwrite`, and rejects paths that escape the project root
+- `README.md` and `CONTINUE.md` now document how to restore Colab artifact
+  bundles before resuming analysis
+- Queue runner now writes `experiments/queue_report.md` alongside
+  `experiments/queue_status.json`, making completed, skipped, failed, and
+  pending GPU queue items human-readable during unattended Colab runs
+- Portable artifact bundles include `experiments/queue_report.md` when present
+- Two-column paper format enabled, related work expanded with 45 cited papers,
+  and related-work comparison table now marks true, false, and partial coverage
+- Colab handoff instructions added in `RUN_COLAB.md` for running the single
+  notebook on a T4 runtime and returning the packaged artifact ZIP
+- Resume safety hardened after Colab GPU-unit exhaustion: training now writes
+  per-experiment progress JSON, preserves checkpoint history in
+  `checkpoint-last.pt`, queue status records the active experiment before each
+  subprocess starts, artifact bundles include checkpoints/running/progress
+  state, and `RUN_COLAB.md` documents chunked restart behavior
+
+CURRENT WORK
+- Wait for Colab GPU units or another CUDA runtime, then rerun the single
+  notebook with resume enabled
+- Assign a Colab T4 server and execute registered paper experiments
+- Integrate execution reports into final post-training analysis after real
+  predictions exist
+- Local autonomous work is blocked until a GPU runtime exposes CUDA or a Colab
+  artifact bundle with real experiment outputs is restored
+
+NOT YET COMPLETE
+- Execution-based multilingual evaluation on real model outputs
+- A0-A7 representative experiments and A0/A7 all-direction multi-seed results
+- External dataset/model validation
+- Final statistical analysis and research paper
+
+SCIENTIFIC RESULT STATUS
+All experimental findings remain Pending. No synthetic or estimated result is
+eligible for the paper.
+
+MONITORING
+This file is the human-readable source of truth for current completion status.
+The project is complete only when State is changed to COMPLETE and all required
+experiments are backed by manifests, predictions, metrics, and checkpoints.
+
+RESOURCE STATE
+- Local runtime: CPU only
+- CUDA audit: `torch.cuda.is_available()` is false and device count is 0
+- Google Drive: connected with full access
+- Colab VS Code extension: installed, but no assigned remote server is currently
+  exposed to the workspace terminal

@@ -1,0 +1,58 @@
+{
+  "status": "incomplete",
+  "monitor_state": "WAITING_FOR_GPU_RESULTS",
+  "generated_configs": 108,
+  "required_files": {
+    "split_manifest": true,
+    "structured_dataset": true,
+    "paper_pdf": true,
+    "aggregate_csv": true,
+    "main_results_table": true,
+    "paired_statistics": false
+  },
+  "missing_counts": {
+    "metrics": 108,
+    "predictions": 108,
+    "checkpoints": 108
+  },
+  "missing_examples": {
+    "metrics": [
+      "stage1_cpp_to_java_a0_seed123",
+      "stage1_cpp_to_java_a0_seed2026",
+      "stage1_cpp_to_java_a0_seed42",
+      "stage1_cpp_to_java_a1_seed123",
+      "stage1_cpp_to_java_a1_seed2026",
+      "stage1_cpp_to_java_a1_seed42",
+      "stage1_cpp_to_java_a2_seed123",
+      "stage1_cpp_to_java_a2_seed2026",
+      "stage1_cpp_to_java_a2_seed42",
+      "stage1_cpp_to_java_a3_seed123"
+    ],
+    "predictions": [
+      "stage1_cpp_to_java_a0_seed123",
+      "stage1_cpp_to_java_a0_seed2026",
+      "stage1_cpp_to_java_a0_seed42",
+      "stage1_cpp_to_java_a1_seed123",
+      "stage1_cpp_to_java_a1_seed2026",
+      "stage1_cpp_to_java_a1_seed42",
+      "stage1_cpp_to_java_a2_seed123",
+      "stage1_cpp_to_java_a2_seed2026",
+      "stage1_cpp_to_java_a2_seed42",
+      "stage1_cpp_to_java_a3_seed123"
+    ],
+    "checkpoints": [
+      "stage1_cpp_to_java_a0_seed123",
+      "stage1_cpp_to_java_a0_seed2026",
+      "stage1_cpp_to_java_a0_seed42",
+      "stage1_cpp_to_java_a1_seed123",
+      "stage1_cpp_to_java_a1_seed2026",
+      "stage1_cpp_to_java_a1_seed42",
+      "stage1_cpp_to_java_a2_seed123",
+      "stage1_cpp_to_java_a2_seed2026",
+      "stage1_cpp_to_java_a2_seed42",
+      "stage1_cpp_to_java_a3_seed123"
+    ]
+  },
+  "failed_items": 0,
+  "scientific_result_status": "Incomplete: paper claims must remain pending until the missing artifacts are produced."
+}

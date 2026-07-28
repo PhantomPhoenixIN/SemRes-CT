@@ -1,0 +1,12 @@
+backbone: Salesforce/codet5-small
+hidden_size: 512
+graph_hidden_size: 256
+graph_layers: 2
+graph_relation_embeddings: 32
+statement_pooling: attention
+statement_adapter_bottleneck: 128
+fusion: token_conditioned_gating
+dropout: 0.1
+freeze_backbone: false
+gradient_checkpointing: true
+

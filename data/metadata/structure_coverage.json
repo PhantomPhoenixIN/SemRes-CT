@@ -1,0 +1,29 @@
+{
+  "unique_sources": 30654,
+  "by_language": {
+    "cpp": {
+      "total": 10218,
+      "parser_success": 9242,
+      "parser_rate": 0.9044822861616755,
+      "cfg_success": 10209,
+      "dfg_success": 10218,
+      "with_errors": 928
+    },
+    "java": {
+      "total": 10218,
+      "parser_success": 9336,
+      "parser_rate": 0.913681738109219,
+      "cfg_success": 10213,
+      "dfg_success": 10218,
+      "with_errors": 866
+    },
+    "python": {
+      "total": 10218,
+      "parser_success": 9807,
+      "parser_rate": 0.959776864357017,
+      "cfg_success": 10217,
+      "dfg_success": 10218,
+      "with_errors": 406
+    }
+  }
+}

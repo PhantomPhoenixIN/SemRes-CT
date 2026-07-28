@@ -1,0 +1,21 @@
+experiment_id: stage1_java_to_python_a4_seed42
+paper_eligible: true
+phase: stage1
+dataset_config: configs/datasets/xlcost_multilingual.yaml
+model_config: configs/models/codet5_small.yaml
+direction: java_to_python
+ablation: A4
+representations:
+- statement
+- cfg
+seed: 42
+training:
+  epochs: 10
+  batch_size: 4
+  gradient_accumulation: 8
+  learning_rate: 5.0e-05
+  warmup_ratio: 0.1
+  max_source_length: 512
+  max_target_length: 512
+  precision: fp16
+  early_stopping_patience: 3

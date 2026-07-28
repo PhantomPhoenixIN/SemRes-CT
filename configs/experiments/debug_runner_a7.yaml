@@ -1,0 +1,18 @@
+experiment_id: debug_runner_a7_seed42
+debug_only: true
+paper_eligible: false
+dataset_config: configs/datasets/debug_runner.yaml
+model_config: configs/models/codet5_small.yaml
+direction: java_to_python
+representations: [statement, cfg, dfg]
+seed: 42
+training:
+  epochs: 1
+  batch_size: 1
+  gradient_accumulation: 1
+  learning_rate: 0.00001
+  warmup_ratio: 0.0
+  max_source_length: 64
+  max_target_length: 64
+  precision: fp32
+  early_stopping_patience: 1

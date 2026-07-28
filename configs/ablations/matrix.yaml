@@ -1,0 +1,19 @@
+ablations:
+  A0: []
+  A1: [statement]
+  A2: [cfg]
+  A3: [dfg]
+  A4: [statement, cfg]
+  A5: [statement, dfg]
+  A6: [cfg, dfg]
+  A7: [statement, cfg, dfg]
+representative_directions: [java_to_python, python_to_cpp, cpp_to_java]
+confirmatory_directions:
+  - java_to_python
+  - python_to_java
+  - java_to_cpp
+  - cpp_to_java
+  - python_to_cpp
+  - cpp_to_python
+seeds: [42, 123, 2026]
+

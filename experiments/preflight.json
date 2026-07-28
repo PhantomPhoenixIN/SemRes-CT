@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "updated_at": "2026-07-23T09:37:57.135229+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "torch": "2.13.0+cpu",
+  "checks": {
+    "project_root": {
+      "path": "F:\\Deepak_Research\\Code_Intelligence\\SemRes_CT\\pyproject.toml",
+      "exists": true,
+      "bytes": 1013
+    },
+    "structured_dataset": {
+      "path": "F:\\Deepak_Research\\Code_Intelligence\\SemRes_CT\\data\\processed\\multilingual_structured.jsonl",
+      "exists": true,
+      "bytes": 776278440
+    },
+    "split_manifest": {
+      "path": "F:\\Deepak_Research\\Code_Intelligence\\SemRes_CT\\data\\splits\\problem_splits.json",
+      "exists": true,
+      "bytes": 235565
+    },
+    "registry": {
+      "path": "F:\\Deepak_Research\\Code_Intelligence\\SemRes_CT\\experiments\\registry.csv",
+      "exists": true,
+      "bytes": 761
+    },
+    "generated_config_count": {
+      "expected": 108,
+      "actual": 108,
+      "ok": true
+    },
+    "cuda": {
+      "available": false,
+      "gpu": null,
+      "required": false
+    },
+    "execution_tools": {
+      "python": "C:\\Users\\am.en.r4cse23001\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "g++": null,
+      "javac": null,
+      "java": null
+    }
+  },
+  "failures": []
+}

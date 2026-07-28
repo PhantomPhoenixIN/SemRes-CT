@@ -1,0 +1,163 @@
+\section{Related Work}
+SemRes-CT is motivated by a tension in current code intelligence research.
+Modern pretrained code models are increasingly strong, yet most translation
+experiments still treat programs as token sequences and leave program structure
+to be recovered implicitly. In contrast, decades of program analysis and recent
+graph-based neural models show that statements, control dependencies, and data
+dependencies are useful semantic units. The open question is not whether either
+tokens or structure matter in isolation, but whether explicit semantic
+resolutions still add value once a pretrained code translator is already strong.
+Table~\ref{tab:related-work-gap} positions representative work against this
+question; `partial' denotes work that contains one ingredient but does not make
+it the central controlled comparison.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Work family & Pretrained & Translation & CFG/DFG & Fine-grained fusion & Controlled gap test \\
+\midrule
+Seq2seq and NMT for code~\cite{iyer2016summarizing,chen2018tree2tree,nguyen2013lexical,roziere2020transcoder} &
+ $\times$ & $\surd$ & $\times$ & $\times$ & $\times$ \\
+Code benchmarks~\cite{husain2019codesearchnet,lu2021codexglue,zhu2022xlcost,ahmad2021avatar} &
+ $\times$ & $\surd$ & $\times$ & $\times$ & $\times$ \\
+General code pretraining~\cite{kanade2020learning,feng2020codebert,guo2021graphcodebert,wang2021codet5,wang2023codet5plus,nijkamp2023codegen,li2023starcoder,roziere2023code,llmcompiler2024,guo2024deepseekcoder} &
+$\surd$ & $\surd$ & partial & $\times$ & $\times$ \\
+Syntax- and graph-aware code models~\cite{allamanis2018learning,alon2019code2vec,alon2019code2seq,brody2021graphcode2seq,hellendoorn2020global,wang2020treebert,zhang2019novel,wang2021deep,du2023semanticflowgraph} &
+partial & partial & $\surd$ & partial & $\times$ \\
+Program-analysis representations~\cite{allen1970control,ferrante1987pdg,cytron1991ssa,tipirneni2022structural} &
+ $\times$ & $\times$ & $\surd$ & $\times$ & $\times$ \\
+Efficient adaptation and fusion~\cite{houlsby2019adapter,pfeiffer2020adapterfusion,hu2022lora,mao2022unipelt,he2022unified,karimi2021compacter} &
+$\surd$ & partial & $\times$ & $\surd$ & $\times$ \\
+SemRes-CT & $\surd$ & $\surd$ & $\surd$ & $\surd$ & $\surd$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{Positioning of SemRes-CT. $\surd$ denotes central coverage, $\times$
+denotes absence, and `partial' denotes limited or indirect coverage. Prior work
+provides strong ingredients, but the controlled test of whether statement,
+control-flow, and data-flow resolutions improve multilingual code translation
+over a parameter-matched token-only baseline remains underexplored.}
+\label{tab:related-work-gap}
+\end{table*}
+
+\subsection{Pretrained Models for Code}
+Neural code modeling initially learned task-specific sequence representations
+for summarization, search, and generation
+\cite{iyer2016summarizing,allamanis2016convolutional}. Large-scale pretraining
+then shifted the field toward reusable code encoders and encoder-decoders.
+CuBERT demonstrated contextual code embeddings for Python
+\cite{kanade2020learning}; CodeBERT jointly modeled natural and programming
+languages~\cite{feng2020codebert}; PLBART brought denoising sequence-to-sequence
+pretraining to program understanding and generation~\cite{ahmad2021plbart}.
+CodeT5 is especially relevant because its identifier-aware encoder-decoder
+design supports both understanding and generative tasks~\cite{wang2021codet5},
+and CodeT5+ extends this family with stronger modular pretraining
+\cite{wang2023codet5plus}.
+
+The next wave of code LLMs, including CodeGen, StarCoder, Code Llama,
+LLMCompiler, and DeepSeek-Coder, gains performance through scale and broad code
+corpora~\cite{nijkamp2023codegen,li2023starcoder,roziere2023code,llmcompiler2024,guo2024deepseekcoder}.
+These systems establish that token-based pretraining can acquire substantial
+coding ability. They are less suitable, however, for isolating the effect of a
+specific representation because changes in scale, data, instruction tuning, and
+architecture are entangled. SemRes-CT therefore uses a pretrained
+encoder-decoder as a fixed backbone and asks whether explicit semantic
+resolutions explain additional translation performance beyond a token-only
+baseline.
+
+\subsection{Benchmarks and Evaluation}
+Code intelligence benchmarks provide the empirical setting for this question.
+CodeSearchNet supports semantic code search and documentation tasks
+\cite{husain2019codesearchnet}; CONCODE maps natural language and surrounding
+context to code~\cite{iyer2018mapping}; CodeXGLUE consolidates multiple
+understanding and generation tasks, including translation and refinement
+\cite{lu2021codexglue}. XLCoST is central for SemRes-CT because it offers
+parallel code and natural-language snippets across seven programming languages
+\cite{zhu2022xlcost}. AVATAR complements this direction by emphasizing
+semantically equivalent Java-Python translation and executable evaluation
+\cite{ahmad2021avatar}.
+
+These datasets make translation measurable, but their standard baselines do not
+settle the representation question. A model may improve because it is larger,
+because it has seen more multilingual code, or because the benchmark favors
+surface similarity. BLEU, ROUGE, and METEOR remain common lexical metrics
+\cite{papineni2002bleu,lin2004rouge,banerjee2005meteor}, while CodeBLEU and
+execution-based evaluation argue for syntax- and behavior-aware assessment
+\cite{ren2020codebleu,roziere2020transcoder,ahmad2021avatar}. SemRes-CT follows
+this line by separating token-level translation quality from the question of
+whether explicit semantic branches add controlled value.
+
+\subsection{Neural Code Translation}
+Program translation has been studied both as language migration and as neural
+generation. Earlier work used lexical statistical translation or tree-to-tree
+neural models to exploit syntax during migration
+\cite{nguyen2013lexical,chen2018tree2tree}. TransCoder later showed that
+unsupervised pretraining and back-translation can translate among C++, Java, and
+Python without parallel examples~\cite{roziere2020transcoder}, and TransCoder-ST
+improved the loop with automatically generated unit tests and self-training
+\cite{roziere2022transcoderst}. Large code LLMs now perform translation as part
+of broad coding assistance~\cite{roziere2023code,li2023starcoder,guo2024deepseekcoder}.
+
+The limitation of this line is explanatory rather than empirical. Strong
+translation results do not identify whether the model relies on local lexical
+patterns, memorized library idioms, latent syntax, or recoverable program
+semantics. SemRes-CT targets this missing causal comparison by testing
+token-only and semantic-resolution variants under the same dataset, backbone,
+training budget, and evaluation protocol.
+
+\subsection{Explicit Program Structure}
+Programming languages expose more structure than natural-language text.
+Classical representations such as control-flow graphs, data-flow graphs,
+program-dependence graphs, and static single assignment form were designed to
+make dependencies explicit for compiler optimization and program analysis
+\cite{allen1970control,ferrante1987pdg,cytron1991ssa}. Neural code models have
+borrowed these ideas in several forms. Graph neural networks over program
+graphs support variable misuse detection and related reasoning tasks
+\cite{allamanis2018learning}. code2vec and code2seq encode abstract-syntax-tree
+paths for method naming and summarization~\cite{alon2019code2vec,alon2019code2seq}.
+GraphCodeBERT incorporates data-flow edges into pretraining and reports gains
+on search, clone detection, translation, and refinement~\cite{guo2021graphcodebert}.
+Other structure-aware models use ASTs, path contexts, semantic flow, or
+graph-to-sequence decoding to expose program relations unavailable in a flat
+token stream
+\cite{brody2021graphcode2seq,hellendoorn2020global,wang2020treebert,zhang2019novel,wang2021deep,du2023semanticflowgraph}.
+
+This literature strongly supports the usefulness of structure, but it does not
+fully answer the SemRes-CT question. Many models inject one structural view,
+alter the pretraining objective, or evaluate primarily on classification,
+retrieval, and summarization. Multilingual generative translation requires a
+different test: the model must preserve behavior while changing surface syntax
+and language-specific idioms. SemRes-CT therefore treats statement alignment,
+control flow, and data flow as separate resolutions and studies whether gated
+fusion of those resolutions improves translation beyond tokens alone.
+
+\subsection{Fusion and Efficient Adaptation}
+SemRes-CT also relates to efficient adaptation and fusion. Adapter layers enable
+task specialization without updating the whole model~\cite{houlsby2019adapter},
+AdapterFusion combines task adapters without destructive interference
+\cite{pfeiffer2020adapterfusion}, and LoRA parameterizes updates as low-rank
+matrices~\cite{hu2022lora}. Compacter, UniPELT, and unified
+parameter-efficient transfer studies show that small trainable modules can
+compete with full fine-tuning in many settings
+\cite{karimi2021compacter,mao2022unipelt,he2022unified}.
+
+These methods are relevant because any added semantic branch also adds
+capacity. Without a controlled baseline, a gain could be mistaken for evidence
+of semantics when it is only evidence of more parameters. SemRes-CT therefore
+uses parameter-matched comparisons and token-conditioned gates. The goal is not
+to claim that adapters are insufficient, but to test whether the added
+parameters are more useful when organized around program-analysis resolutions.
+
+\subsection{Research Gap}
+The resulting gap is precise. Prior work shows that pretrained code models are
+effective, that multilingual translation datasets exist, and that explicit
+program structure can improve code representations. What is still missing is a
+controlled test of their interaction: a fixed pretrained translator, the same
+parallel multilingual data, parameter-matched alternatives, and separate
+semantic resolutions for statements, control flow, and data flow. SemRes-CT
+fills this gap by asking whether token representations are sufficient for
+multilingual code translation, or whether lightweight semantic resolutions
+provide gains that survive capacity-controlled ablation.
